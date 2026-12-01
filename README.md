@@ -20,7 +20,6 @@ Replace or extend the template files to fit your project:
 
 - **`Sources/`** — Replace the placeholder library and CLI with your own code.
 - **`Tests/`** — Replace the placeholder tests with your own.
-- **`CLAUDE.md`** — Replace with guidance specific to your project.
 - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
 - **`Package.swift`** — Rename the package and its products to your own.
 - **`README.md`** — Replace with a description of your project.
