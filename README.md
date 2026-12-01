@@ -25,7 +25,7 @@ Replace or extend the template files to fit your project:
 - **`Package.swift`** — Rename the package and its products to your own.
 - **`README.md`** — Replace with a description of your project.
 
-If your project doesn't need a CLI, remove `Sources/bonacci/`, its exclusion in the coverage check in `.github/workflows/ci.yaml`, and its executable product, target, and `swift-argument-parser` dependency in `Package.swift`.
+If your project doesn't need a CLI, remove `Sources/bonacci/`, its exclusion in the coverage check in `.github/workflows/check.yaml`, and its executable product, target, and `swift-argument-parser` dependency in `Package.swift`.
 
 ## Development
 
@@ -35,7 +35,7 @@ Run the tests with:
 swift test
 ```
 
-CI enforces 100% line coverage on every file, excluding `Sources/bonacci/` through the coverage check in `.github/workflows/ci.yaml`.
+CI enforces 100% line coverage on every file, excluding `Sources/bonacci/` through the coverage check in `.github/workflows/check.yaml`.
 
 Each `git commit` runs the pre-commit hook registered during setup, which checks your changes and fixes what it can in place. If it fails, fix any reported issues, re-stage the changed files, and commit again.
 
