@@ -24,7 +24,7 @@ Replace or extend the template files to fit your project:
 - **`Package.swift`** — Rename the package and its products to your own.
 - **`README.md`** — Replace with a description of your project.
 
-If your project doesn't need a CLI, remove `Sources/bonacci/`, its exclusion in the coverage check in `.github/workflows/check.yaml`, and its executable product, target, and `swift-argument-parser` dependency in `Package.swift`.
+If your project doesn't need a CLI, remove `Sources/bonacci/`, its exclusion in the coverage check in `.github/workflows/check.yaml`, the `Build` job in `.github/workflows/release.yaml`, and its executable product, target, and `swift-argument-parser` dependency in `Package.swift`.
 
 ## Development
 
