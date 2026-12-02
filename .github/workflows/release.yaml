@@ -14,3 +14,28 @@ jobs:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" --draft --generate-notes
+
+  build:
+    name: Build
+    needs: draft
+    runs-on: xcode-27
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Build
+        run: swift build -c release
+
+      - name: Archive binaries
+        run: |
+          NAME=$(swift package dump-package | jq -r .name)
+          EXECUTABLES=$(swift package dump-package | jq -r '.products[] | select(.type | has("executable")) | .name')
+          cd "$(swift build -c release --show-bin-path)"
+          zip "$GITHUB_WORKSPACE/$NAME-macos-arm64.zip" $EXECUTABLES
+
+      - name: Upload binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" *.zip --clobber
