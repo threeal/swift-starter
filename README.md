@@ -6,7 +6,7 @@ A minimal template for building a [Swift](https://www.swift.org/) library with a
 
 - **On every commit** — a pre-commit hook builds the code, fixes what [swift-format](https://github.com/swiftlang/swift-format) and [dprint](https://dprint.dev/) can fix in place, and stops the commit when something is left for you to fix.
 - **On every pull request and push to `main`** — the Check workflow runs the same hook across all files, and runs the tests with 100% coverage required.
-- **On every tag you push** — the Release workflow creates a draft GitHub release, then builds the CLI binary for macOS on Apple silicon and attaches it to the draft.
+- **On every tag you push** — the Release workflow creates a draft GitHub release, then builds the CLI binary for macOS and attaches it to the draft.
 - **Every day** — [Dependabot](https://docs.github.com/en/code-security/dependabot) opens pull requests to update Swift package dependencies and GitHub Actions.
 
 ## Starting a Project
